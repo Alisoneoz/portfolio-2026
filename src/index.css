@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:wght@400;500;600;700&family=Parisienne&family=Pixelify+Sans:wght@500&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Josefin Sans', sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
+  --font-pixelify: 'Pixelify Sans', sans-serif;
+  --font-parisienne: 'Parisienne', cursive;
+  --color-pearl: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-violetink: var(--violetink);
+  --color-periwinkle: #8b7cf6;
+  --color-periwinkle-deep: #6250c7;
+  --color-periwinkle-light: #705ed5;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes nav-facet-fold {
+  0%, 100% { transform: translateY(0) scaleX(1); }
+  45% { transform: translateY(-12px) scaleX(.36); }
+  72% { transform: translateY(3px) scaleX(1.06); }
+}
+
+@keyframes footer-facet-twist {
+  0%, 100% { transform: rotate(0deg) scale(1); filter: brightness(1); }
+  42% { transform: rotate(var(--facet-spin)) scale(.76); filter: brightness(1.22); }
+  76% { transform: rotate(calc(var(--facet-spin) * -.12)) scale(1.04); filter: brightness(1); }
+}
+
+@keyframes contact-glow {
+  from { transform: translate3d(-10%, -6%, 0) scale(.96); }
+  to { transform: translate3d(13%, 12%, 0) scale(1.14); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scroll-padding-top: 138px;
+    background: var(--paper);
+  }
+
+  @media (min-width: 42rem) {
+    html { scroll-padding-top: 100px; }
+  }
+
+  :where(h1, h2, h3) {
+    letter-spacing: .02em;
+  }
+
+  @media (min-width: 64rem) {
+    :root {
+      --text-xs: .8125rem;
+      --text-sm: 1rem;
+      --text-base: 1.125rem;
+    }
+
+    body { font-size: var(--text-base); }
+    :where(p) { line-height: 1.5; }
+  }
+
+  :root {
+    --paper: #fffaf7;
+    --ink: #231934;
+    --muted: #514663;
+    --line: #dcd3ee;
+    --panel: #fefcff;
+    --violetink: #62469a;
+    --veil: linear-gradient(165deg, #fffaf7f7 8%, #fff5f2e8 47%, #f8f4ffe6 76%, #fffaf7f2);
+    --sky-lilac: #ddccf880;
+    --sky-periwinkle: #ddd6fe85;
+    --sky-blush: #fad1e39c;
+    --sky-warmth: #ffe3ce80;
+    --sky:
+      linear-gradient(180deg, transparent 25%, var(--paper) 89%, transparent),
+      radial-gradient(ellipse at 16% 9%, var(--sky-lilac), transparent 62%),
+      radial-gradient(ellipse at 86% 12%, var(--sky-periwinkle), transparent 65%),
+      radial-gradient(ellipse at 53% 36%, var(--sky-blush), transparent 65%),
+      radial-gradient(ellipse at 58% 64%, var(--sky-warmth), transparent 65%);
+    --hero-texture: .32;
+    --nav-shadow: 0 10px 40px -15px #513c8c5c, inset 0 1px 0 #ffffffb8;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #1e172e;
+    --ink: #fff7fc;
+    --muted: #e8dcf8;
+    --line: #6a5784;
+    --panel: #2e2146;
+    --violetink: #e7ccff;
+    --color-periwinkle: #a996ff;
+    --color-periwinkle-light: #7653cb;
+    --color-periwinkle-deep: #5940ad;
+    --veil: linear-gradient(165deg, #1e172ef5 8%, #302048e8 47%, #252248e6 76%, #1e172ef2);
+    --sky-lilac: #8558bcad;
+    --sky-periwinkle: #655fcea3;
+    --sky-blush: #b5538894;
+    --sky-warmth: #b36c706b;
+    --nav-shadow: 0 12px 40px -15px #9774ed85, inset 0 1px 0 #e9dcff40;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

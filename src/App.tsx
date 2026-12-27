@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, FormEvent, MouseEvent, PointerEvent, ReactNode } from 'react'
+import ContactStudioHalo from './components/ContactStudioHalo'
 import SunsetPearlCanvas from './components/SunsetPearlCanvas'
 import { projects } from './projects'
 import type { Project } from './projects'
@@ -567,6 +568,7 @@ export default function App() {
   const [draftOpened, setDraftOpened] = useState(false)
   const [contactMotionPaused, setContactMotionPaused] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
+  const contactCardRef = useRef<HTMLDivElement>(null)
   const { destination, navigate } = useSectionNavigation()
 
   useEffect(() => {
@@ -633,12 +635,9 @@ export default function App() {
       </section>
 
       <section id="contact" aria-labelledby="contact-title" className={`${shell} pb-12 sm:pb-16`}>
-        <div className="relative isolate overflow-clip rounded-3xl border border-line bg-panel px-5 pt-18 pb-14 text-center sm:px-10 sm:py-22">
-          <div aria-hidden="true" className="pointer-events-none absolute -inset-[12%] -z-20" style={{ '--contact-play-state': contactMotionPaused ? 'paused' : 'running' } as CSSProperties}>
-            <div className="absolute inset-0 [background:radial-gradient(ellipse_at_24%_26%,var(--sky-lilac),transparent_51%),radial-gradient(ellipse_at_74%_68%,var(--sky-blush),transparent_46%)] motion-safe:animate-[contact-glow_13s_ease-in-out_infinite_alternate] motion-safe:[animation-play-state:var(--contact-play-state)]" />
-            <div className="absolute inset-0 [background:radial-gradient(ellipse_at_79%_23%,var(--sky-periwinkle),transparent_47%),radial-gradient(ellipse_at_22%_80%,var(--sky-warmth),transparent_46%)] motion-safe:animate-[contact-glow_18s_ease-in-out_infinite_alternate-reverse] motion-safe:[animation-play-state:var(--contact-play-state)]" />
-          </div>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(ellipse_at_center,var(--panel)_12%,transparent_76%)]" />
+        <div ref={contactCardRef} className="relative isolate overflow-clip rounded-3xl border border-line bg-panel px-5 pt-18 pb-14 text-center sm:px-10 sm:py-22">
+          <ContactStudioHalo isDark={dark} paused={contactMotionPaused} containerRef={contactCardRef} />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--panel)_76%,transparent)_12%,transparent_76%)]" />
           <button type="button" aria-label="Pause background motion" aria-pressed={contactMotionPaused} title={contactMotionPaused ? 'Resume background motion' : 'Pause background motion'} onClick={() => setContactMotionPaused(paused => !paused)} className={`${iconButtonFeedback} absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-panel/80 text-violetink motion-reduce:hidden sm:top-5 sm:right-5`}><Icon name={contactMotionPaused ? 'play' : 'pause'} size={16} /></button>
           <h2 id="contact-title" className="mx-auto max-w-[20ch] text-balance font-heading text-[clamp(2.15rem,5vw,4.75rem)] leading-tight">Let’s Build Something <PixelText as="em" className={accent}>Reliable</PixelText></h2>
           <p className="mx-auto mt-5 max-w-[43ch] text-balance text-base leading-relaxed text-muted sm:mt-6">Tell me what you’re building or what needs fixing. I’ll help you figure out the next step.</p>
